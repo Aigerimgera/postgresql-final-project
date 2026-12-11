@@ -1,0 +1,5 @@
+CREATE TABLE customers (customer_id SERIAL PRIMARY KEY, full_name VARCHAR(150) NOT NULL, email VARCHAR(150) UNIQUE NOT NULL, phone VARCHAR(30), registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE halls (hall_id SERIAL PRIMARY KEY, hall_name VARCHAR(50) NOT NULL, capacity INTEGER NOT NULL CHECK (capacity > 0));
+CREATE TABLE movies (movie_id SERIAL PRIMARY KEY, title VARCHAR(200) NOT NULL, genre VARCHAR(80), duration_min INTEGER CHECK (duration_min > 0), age_rating VARCHAR(10), description TEXT);
+CREATE TABLE sessions (session_id SERIAL PRIMARY KEY, movie_id INTEGER NOT NULL REFERENCES movies(movie_id), hall_id INTEGER NOT NULL REFERENCES halls(hall_id), session_time TIMESTAMP NOT NULL, base_price NUMERIC(10,2) NOT NULL CHECK (base_price >= 0));
+CREATE TABLE tickets (ticket_id SERIAL PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(session_id), customer_id INTEGER NOT NULL REFERENCES customers(customer_id), seat_number INTEGER NOT NULL, purchase_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP, price NUMERIC(10,2) NOT NULL CHECK (price >= 0), status VARCHAR(20) NOT NULL DEFAULT 'paid' CHECK (status IN ('paid', 'refunded')));
